@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Filter</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+    }
+
+    select {
+        padding: 5px;
+        margin: 15px;
+    }
+
+    .products {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card {
+        border: 1px solid #ccc;
+        width: 150px;
+        padding: 10px;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<h3>Product Filter</h3>
+
+<select id="sort">
+    <option value="">Sort</option>
+    <option value="low">Low to High</option>
+    <option value="high">High to Low</option>
+</select>
+
+<div class="products" id="list">
+    <div class="card" data-price="500">Headphones<br>₹500</div>
+    <div class="card" data-price="300">Mouse<br>₹300</div>
+    <div class="card" data-price="800">Speaker<br>₹800</div>
+</div>
+
+<script>
+    let sort = document.getElementById("sort");
+    let list = document.getElementById("list");
+
+    sort.onchange = function () {
+        let items = Array.from(list.children);
+
+        if (this.value === "low") {
+            items.sort((a, b) => a.dataset.price - b.dataset.price);
+        } else if (this.value === "high") {
+            items.sort((a, b) => b.dataset.price - a.dataset.price);
+        }
+
+        items.forEach(item => list.appendChild(item));
+    };
+</script>
+
+</body>
+</html>
